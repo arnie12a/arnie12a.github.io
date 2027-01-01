@@ -405,24 +405,154 @@
         }
 
         /* Project cards */
+        /* =========================
+        PROJECT GALLERY
+        ========================= */
+
+        #projects {
+            background-color: #DCE3DA;
+            scroll-margin-top: 60px;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 3rem;
+            row-gap: 4rem;
+        }
+
         .project-card {
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            align-self: start;
         }
 
-        .project-card:hover {
-            transform: translateY(-5px);
+        .project-cover {
+            position: relative;
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            background: var(--bg-primary);
+            border-radius: 6px;
         }
 
-        .project-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
+        .project-cover img,
+        .project-cover svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover .project-cover img,
+        .project-card:hover .project-cover svg {
+            transform: scale(1.06);
+        }
+
+        .project-info {
+            padding-top: 1.25rem;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #52634F;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .project-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.2;
+            transition: color 0.25s ease;
+        }
+
+        .project-arrow {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(22, 35, 43, 0.25);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(22, 35, 43, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-arrow {
+            background: var(--bg-primary);
+            color: var(--accent-gold);
+            border-color: var(--bg-primary);
+            transform: rotate(8deg);
+        }
+
+        .project-card:hover .project-title {
+            color: #A64D36;
+        }
+
+        .project-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #46564B;
+            margin-top: 0.75rem;
+        }
+
+        .project-card:focus-visible {
+            outline: 2px solid var(--accent-terracotta);
+            outline-offset: 8px;
+        }
+
+        /* Project modal */
+        #project-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+        }
+
+        #project-modal.hidden {
+            display: none;
+        }
+
+        #project-modal.flex {
+            display: flex;
+        }
+
+        #project-modal-content {
+            position: relative;
+            z-index: 1;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .project-gallery {
+                grid-template-columns: 1fr;
+                row-gap: 3rem;
+            }
+
+            .project-arrow {
+                width: 36px;
+                height: 36px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -474,7 +604,6 @@
             <div class="flex space-x-8 font-mono text-sm tracking-wide uppercase">
                 <a href="#particles-js" class="nav-link hover:text-gold transition">Home</a>
                 <a href="#about" class="nav-link hover:text-gold transition">About</a>
-                <a href="#experience" class="nav-link hover:text-gold transition">Experience</a>
                 <a href="#projects" class="nav-link hover:text-gold transition">Projects</a>
                 <a href="#photography" class="nav-link hover:text-gold transition">Photography</a>
             </div>
@@ -557,7 +686,6 @@
     <div class="flex flex-col space-y-5 p-6 font-mono text-sm uppercase tracking-wide text-light">
         <a href="#particles-js" class="hover:text-gold transition">Home</a>
         <a href="#about" class="hover:text-gold transition">About</a>
-        <a href="#experience" class="hover:text-gold transition">Experience</a>
         <a href="#projects" class="hover:text-gold transition">Projects</a>
         <a href="#photography" class="hover:text-gold transition">Photography</a>
 
@@ -662,6 +790,15 @@
             >
                 Pursuing Sports Tech and Photography.
             </h3>
+
+            <a
+                href="https://www.linkedin.com/in/arnavkarnik/"
+                class="mt-8 inline-block bg-gold text-primary font-mono text-sm md:text-base tracking-wide uppercase py-3 px-6 rounded-lg shadow-lg hover:bg-terracotta transition"
+                data-aos="fade-up"
+                data-aos-delay="300"
+            >
+                Check out my LinkedIn
+            </a>
         </div>
     </div>
 
@@ -707,12 +844,12 @@
 
                 <p class="text-lg text-gray-700 mb-5 leading-relaxed">
                     I'm a Computer Science master's student at the University of
-                    Colorado Boulder with a background in computer science and data science. 
+                    Colorado Boulder with an interest in Data. 
                 </p>
 
                 <p class="text-lg text-gray-700 mb-5 leading-relaxed">
-                    I am particularly interested in using data and softare to build technology for sports. 
-                    Outside of coding, you will find me playing soccer or basketball, hiking and taking photos with my camera, or solving rubiks cubes.
+                    I am particularly interested in using data and software to build analytical workflows in sports. 
+                    Outside of coding, you will find me playing soccer or basketball, hiking and taking photos with my camera, crocheting something, learning Spanish, or solving rubiks cubes.
                 </p>
 
 
@@ -796,168 +933,72 @@
             </div>
 
         </div>
-
-        <!-- Education -->
-        <div data-aos="fade-up">
-
-            <p class="font-mono text-xs tracking-[0.2em] text-terracotta uppercase mb-3 text-center">
-                Education
-            </p>
-
-            <h2 class="font-display text-3xl font-semibold text-gray-800 mb-10 text-center">
-                Where I've studied
-            </h2>
-
-            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-
-                <div
-                    class="edu-card bg-white rounded-r-lg shadow-md p-6"
-                    data-aos="fade-up"
-                >
-                    <p class="font-mono text-xs text-gray-400 uppercase tracking-wide mb-1">
-                        Sep 2020 — Dec 2023
-                    </p>
-
-                    <h3 class="font-display text-xl font-semibold text-gray-800 mb-1">
-                        University of Wisconsin–Madison
-                    </h3>
-
-                    <p class="text-gray-600">
-                        B.S. in Computer Science & Data Science
-                    </p>
-
-                    <p class="text-sm text-gray-500 mt-2">
-                        Double major in Computer Science and Data Science
-                    </p>
-                </div>
-
-                <div
-                    class="edu-card bg-white rounded-r-lg shadow-md p-6"
-                    data-aos="fade-up"
-                    data-aos-delay="150"
-                >
-                    <p class="font-mono text-xs text-gray-400 uppercase tracking-wide mb-1">
-                        Aug 2026 — May 2028
-                    </p>
-
-                    <h3 class="font-display text-xl font-semibold text-gray-800 mb-1">
-                        University of Colorado Boulder
-                    </h3>
-
-                    <p class="text-gray-600">
-                        M.S. in Computer Science
-                    </p>
-                </div>
-
-            </div>
         </div>
 
     </div>
 </section>
 
-<!-- =========================
-     EXPERIENCE
-========================= -->
-<section id="experience" class="bg-primary py-20 sm:py-24 lg:py-28">
-    <div class="container mx-auto px-4">
-
-        <div class="text-center mb-14" data-aos="fade-down">
-
-            <p class="font-mono text-xs tracking-[0.2em] text-gold uppercase mb-3">
-                Experience
-            </p>
-
-         
-
-            <a
-                href="./ArnavKarnikResume2026September.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wide bg-gold text-primary-deep font-semibold px-6 py-3 rounded-md hover:opacity-90 transition"
-            >
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"
-                    />
-                </svg>
-                View My Resume
-            </a>
-
-        </div>
-
-        <div
-            id="experience-container"
-            class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto"
-        ></div>
-
-    </div>
-</section>
 
 <!-- =========================
      PROJECTS
 ========================= -->
-<section id="projects" class="py-24 bg-cream">
-    <div class="container mx-auto px-4">
+<section id="projects" class="py-24">
+
+    <div class="container mx-auto px-6 lg:px-12 max-w-6xl">
 
         <!-- Section Header -->
-        <div class="text-center mb-16" data-aos="fade-down">
+        <div class="mb-14" data-aos="fade-up">
 
-            <p class="font-mono text-xs tracking-[0.2em] text-terracotta uppercase mb-3">
-                Projects
+            <p class="font-mono text-xs tracking-widest uppercase mb-4"
+               style="color: #52634F;">
+                Selected Work
             </p>
 
-            <h2 class="font-display text-4xl md:text-5xl font-semibold text-gray-800">
-                Things I've built
+            <h2 class="font-display text-5xl md:text-6xl font-semibold text-gray-800 mb-5">
+                Things I've built.
             </h2>
-
-        
 
         </div>
 
-        <!-- =========================
-             PROJECT GRID
-        ========================= -->
+        <!-- Project Gallery -->
         <div
             id="projects-container"
-            class="grid gap-8 md:grid-cols-2 xl:grid-cols-3 max-w-7xl mx-auto"
+            class="project-gallery"
         ></div>
 
     </div>
-</section>
 
+</section>
 
 <!-- =========================
      PROJECT MODAL
 ========================= -->
+
 <div
     id="project-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center px-4"
+    class="fixed inset-0 hidden items-center justify-center px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
 >
 
     <!-- Background Overlay -->
     <div
         id="project-modal-overlay"
-        class="absolute inset-0 bg-black bg-opacity-70 backdrop-blur-sm"
+        class="absolute inset-0 bg-black bg-opacity-70"
+        style="backdrop-filter: blur(5px);"
     ></div>
 
-    <!-- Modal -->
+    <!-- Modal Content -->
     <div
         id="project-modal-content"
-        class="relative bg-cream w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl"
+        class="relative bg-cream w-full max-w-3xl rounded-2xl shadow-2xl"
     >
 
         <!-- Close Button -->
         <button
             id="project-modal-close"
+            type="button"
             class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-gray-800 transition"
             aria-label="Close project"
         >
@@ -977,28 +1018,33 @@
             </svg>
         </button>
 
-        <!-- Modal Content -->
+        <!-- Project Information -->
         <div class="p-8 md:p-10">
 
+            <!-- Category and Year -->
             <p
                 id="modal-project-year"
-                class="font-mono text-xs tracking-[0.2em] text-terracotta uppercase mb-3"
+                class="font-mono text-xs tracking-widest text-terracotta uppercase mb-4 pr-10"
             ></p>
 
+            <!-- Project Title -->
             <h3
                 id="modal-project-title"
                 class="font-display text-3xl md:text-4xl font-semibold text-gray-800 mb-5 pr-10"
             ></h3>
 
+            <!-- Project Description -->
             <p
                 id="modal-project-description"
                 class="text-gray-700 text-lg leading-relaxed mb-8"
             ></p>
 
+            <hr class="border-gray-300 mb-8">
+
             <!-- Technologies -->
             <div class="mb-8">
 
-                <p class="font-mono text-xs tracking-[0.15em] text-gray-400 uppercase mb-3">
+                <p class="font-mono text-xs tracking-widest text-gray-500 uppercase mb-4">
                     Built With
                 </p>
 
@@ -1009,10 +1055,10 @@
 
             </div>
 
-            <!-- Details -->
+            <!-- Project Details -->
             <div class="mb-8">
 
-                <p class="font-mono text-xs tracking-[0.15em] text-gray-400 uppercase mb-3">
+                <p class="font-mono text-xs tracking-widest text-gray-500 uppercase mb-4">
                     About The Project
                 </p>
 
@@ -1023,7 +1069,7 @@
 
             </div>
 
-            <!-- Link -->
+            <!-- Project Link -->
             <div id="modal-project-link-container"></div>
 
         </div>
@@ -1054,30 +1100,54 @@
      */
 
     const projects = [
+        {
+        title: "Athletic Workload Service",
+        year: "2026",
+        category: "Sports Technology & Data Engineering",
+
+        description:
+            "Built a full-stack athletic workload monitoring service to analyze training performance, workload trends, and injury history using wearable device data.",
+
+        details: [
+            "Developed a FIT file ingestion pipeline to extract workout metrics including heart rate, speed, altitude, and GPS coordinates.",
+
+            "Implemented personalized heart rate-based training load calculations using athlete profile information.",
+
+            "Built an asynchronous workout processing pipeline using Redis Streams and Protocol Buffers, with retry and recovery mechanisms.",
+
+            "Developed workload analytics using 7-day, 14-day, and 28-day training windows, including acute-to-chronic workload ratios.",
+
+            "Implemented Redis caching to improve the performance of workload trend queries.",
+
+            "Created interactive dashboards for workout statistics, workload trends, athlete profiles, and injury history.",
+
+            "Integrated Supabase authentication and PostgreSQL for user authentication and persistent data storage.",
+
+            "Containerized the application using Docker."
+        ],
+
+        technologies: [
+            "Python",
+            "FastAPI",
+            "PostgreSQL",
+            "SQLAlchemy",
+            "Redis Streams",
+            "Protocol Buffers",
+            "React",
+            "TypeScript",
+            "Chakra UI",
+            "Recharts",
+            "Supabase",
+            "Docker"
+        ],
+
+        link: "",
+        linkText: "View GitHub Repository"
+    },
+
 
         {
-            title: "Photography Portfolio",
-            year: "2026",
-            category: "Creative Technology",
-            description:
-                "Built a photography portfolio using Next.js, TypeScript, and Tailwind CSS to showcase my photography through an engaging and interactive interface.",
-            details: [
-                "Designed and developed a responsive portfolio focused on presenting photography in a clean, visual-first experience.",
-                "Used Next.js and TypeScript for the application structure and Tailwind CSS for styling.",
-                "Deployed the portfolio with Vercel."
-            ],
-            technologies: [
-                "Next.js",
-                "TypeScript",
-                "Tailwind CSS",
-                "Vercel"
-            ],
-            link: "https://arnavkarnikphotos.com",
-            linkText: "Visit Photography Portfolio"
-        },
-
-        {
-            title: "Running Tracker",
+            title: "Madison Marathon 2025 Running Tracker",
             year: "2025",
             category: "Sports Tech",
             description:
@@ -1098,48 +1168,32 @@
         },
 
         {
-            title: "Free Throw Percentage Tracker",
-            year: "2024",
+            title: "Free Throw Performance Analytics",
+            year: "2024 – Present",
             category: "Sports Tech",
             description:
-                "Developed an application using React, Tailwind CSS, and Firebase to track and analyze free-throw shooting performance.",
+                "Developed an interactive basketball analytics dashboard to analyze my personal free throw shooting performance, consistency, and long-term improvement using historical shooting data.",
             details: [
-                "Built an interactive web application for recording and analyzing free-throw performance.",
-                "Web-scraped NBA data using Python and the nba_api module.",
-                "Combined NBA data with information from Basketball Reference to support additional analytics.",
-                "Used Firebase for application data storage and backend functionality."
-            ],
-            technologies: [
-                "React",
-                "Tailwind CSS",
-                "Firebase",
-                "Python",
-                "nba_api"
-            ],
-            link: "https://freethrowtrackerapp.web.app",
-            linkText: "Open Free Throw Tracker"
-        },
-
-        {
-            title: "Manchester United Contribution Leader Per Season Visualization",
-            year: "2023",
-            category: "Sports Analytics",
-            description:
-                "Scraped Manchester United soccer data from FBref using Python and transformed the data into visualizations using Seaborn and Matplotlib.",
-            details: [
-                "Collected soccer statistics from FBref using Python.",
-                "Processed and organized the data for analysis.",
-                "Created visualizations using Seaborn and Matplotlib to examine player contributions across seasons."
+                "Built an interactive Streamlit dashboard to visualize historical free throw shooting performance.",
+                "Implemented time series analysis using weighted rolling averages and cumulative shooting percentages to evaluate long-term improvement.",
+                "Developed geographical visualizations to compare shooting performance across different cities and states.",
+                "Applied statistical analysis, including Pearson correlation and linear regression, to explore the relationship between shooting volume and accuracy.",
+                "Designed performance tracking features for personal records, shooting consistency, annual comparisons, and shooting goals.",
+                "Integrated historical Firebase records with newly collected shooting data into a unified JSON dataset.",
+                "Deployed the interactive analytics dashboard using Streamlit Community Cloud."
             ],
             technologies: [
                 "Python",
+                "Streamlit",
                 "Pandas",
-                "Seaborn",
-                "Matplotlib",
-                "Web Scraping"
+                "NumPy",
+                "Plotly",
+                "SciPy",
+                "Firebase",
+                "JSON"
             ],
-            link: "https://arnie12a.github.io/images/manchesterUnited.png",
-            linkText: "View Visualization"
+            link: "https://arnavfreethrowanalysis.streamlit.app",
+            linkText: "Explore Shooting Dashboard"
         },
 
         {
@@ -1167,111 +1221,525 @@
 
 
     /*
-     * =====================================================
-     * CREATE PROJECT CARDS
-     * =====================================================
-     */
+ * =====================================================
+ * PROJECT COVER ARTWORK
+ * =====================================================
+ */
 
-    const projectsContainer =
-        document.getElementById("projects-container");
+function getProjectArtwork(project) {
 
-    projects.forEach((project, index) => {
+const title = project.title.toLowerCase();
 
-        const card = document.createElement("button");
+let background = "#16232B";
+let artwork = "";
 
-        card.type = "button";
+// ==========================================
+// ATHLETIC WORKLOAD SERVICE
+// ==========================================
 
-        card.className =
-            "project-card w-full bg-white rounded-2xl shadow-lg text-left p-8 " +
-            "hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 " +
-            "focus:outline-none focus:ring-2 focus:ring-yellow-500";
+if (title.includes("athletic workload")) {
 
-        card.setAttribute("data-aos", "fade-up");
-        card.setAttribute("data-aos-delay", `${index * 75}`);
+    background = "#16232B";
 
-        card.innerHTML = `
+    artwork = `
+        <text x="35" y="40"
+              fill="#9FB0B6"
+              font-family="monospace"
+              font-size="13"
+              letter-spacing="3">
+            ATHLETE / PERFORMANCE
+        </text>
 
-            <div class="flex items-start justify-between mb-6">
+        <text x="35" y="85"
+              fill="#F6F1E9"
+              font-family="Georgia"
+              font-size="32">
+            Training Load
+        </text>
 
-                <div>
-                    <p class="font-mono text-xs tracking-[0.15em] text-terracotta uppercase mb-2">
-                        ${project.category}
-                    </p>
+        <g stroke="#F6F1E9" opacity="0.12">
+            <path d="M40 120 H560"/>
+            <path d="M40 175 H560"/>
+            <path d="M40 230 H560"/>
+            <path d="M40 285 H560"/>
+            <path d="M40 340 H560"/>
+        </g>
 
-                    <h3 class="font-display text-2xl font-semibold text-gray-800 leading-tight">
-                        ${project.title}
-                    </h3>
-                </div>
+        <path
+            d="M40 300 L85 275 L130 290 L175 210
+               L220 245 L265 155 L310 195 L355 140
+               L400 180 L445 110 L490 165 L560 125
+               V340 H40 Z"
+            fill="#E4A94F"
+            opacity="0.12"
+        />
 
-                <div class="ml-4 flex-shrink-0 w-10 h-10 rounded-full bg-primary text-gold flex items-center justify-center">
+        <path
+            d="M40 300 L85 275 L130 290 L175 210
+               L220 245 L265 155 L310 195 L355 140
+               L400 180 L445 110 L490 165 L560 125"
+            fill="none"
+            stroke="#E4A94F"
+            stroke-width="4"
+            stroke-linejoin="round"
+        />
 
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-4 w-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            d="M9 5l7 7-7 7"
-                        />
-                    </svg>
+        <path
+            d="M40 310 C130 300 180 270 260 245
+               S420 195 560 175"
+            fill="none"
+            stroke="#D77A61"
+            stroke-width="3"
+            stroke-dasharray="8 7"
+        />
 
-                </div>
+        <text x="40" y="375"
+              fill="#E4A94F"
+              font-family="monospace"
+              font-size="12">
+            ACUTE LOAD
+        </text>
+
+        <text x="220" y="375"
+              fill="#D77A61"
+              font-family="monospace"
+              font-size="12">
+            CHRONIC LOAD
+        </text>
+    `;
+
+}
+
+// ==========================================
+// PHOTOGRAPHY PORTFOLIO
+// ==========================================
+
+else if (title.includes("photography")) {
+
+    background = "#16232B";
+
+    artwork = `
+        <g fill="none"
+           stroke="#E4A94F"
+           stroke-width="3">
+
+            <rect x="140" y="110"
+                  width="320" height="210" rx="18"/>
+
+            <rect x="215" y="85"
+                  width="110" height="25" rx="5"/>
+
+            <circle cx="300" cy="215" r="76"/>
+
+            <circle cx="300" cy="215" r="55"
+                    stroke="#D77A61"/>
+
+            <circle cx="300" cy="215" r="30"/>
+
+            <rect x="390" y="135"
+                  width="40" height="20" rx="4"/>
+
+        </g>
+
+        <text x="35" y="45"
+              fill="#9FB0B6"
+              font-family="monospace"
+              font-size="14"
+              letter-spacing="4">
+            THROUGH THE LENS
+        </text>
+
+        <text x="565" y="375"
+              text-anchor="end"
+              fill="#E4A94F"
+              font-family="monospace"
+              font-size="12">
+            CREATIVE TECHNOLOGY
+        </text>
+    `;
+
+}
+
+// ==========================================
+// RUNNING TRACKER
+// ==========================================
+
+else if (
+    title.includes("running") ||
+    title.includes("marathon")
+) {
+
+    background = "#E4A94F";
+
+    artwork = `
+        <path
+            d="M0 340 L110 190 L200 260 L320 80
+               L440 230 L520 150 L600 230 V400 H0Z"
+            fill="#16232B"
+            opacity="0.12"
+        />
+
+        <path
+            d="M65 340 C180 330 70 180 210 210
+               S350 330 370 180 S480 45 540 90"
+            fill="none"
+            stroke="#16232B"
+            stroke-width="5"
+            stroke-dasharray="10 10"
+            stroke-linecap="round"
+        />
+
+        <circle cx="65" cy="340" r="8"
+                fill="#16232B"/>
+
+        <circle cx="540" cy="90" r="8"
+                fill="#16232B"/>
+
+        <text x="45" y="110"
+              font-family="Georgia"
+              font-size="85"
+              fill="#16232B">
+            26.2
+        </text>
+
+        <text x="50" y="140"
+              font-family="monospace"
+              font-size="16"
+              letter-spacing="6"
+              fill="#16232B">
+            MILES
+        </text>
+
+        <text x="565" y="375"
+              text-anchor="end"
+              font-family="monospace"
+              font-size="12"
+              fill="#16232B">
+            THE RUNNING JOURNEY
+        </text>
+    `;
+
+}
+
+// ==========================================
+// FREE THROW TRACKER
+// ==========================================
+
+else if (title.includes("free throw")) {
+
+    background = "#D77A61";
+
+    artwork = `
+        <circle cx="300" cy="200" r="120"
+                fill="none"
+                stroke="#F6F1E9"
+                stroke-width="18"
+                opacity="0.25"/>
+
+        <circle cx="300" cy="200" r="120"
+                fill="none"
+                stroke="#F6F1E9"
+                stroke-width="18"
+                stroke-dasharray="580 754"
+                stroke-linecap="round"
+                transform="rotate(-90 300 200)"/>
+
+        <text x="300" y="220"
+              text-anchor="middle"
+              font-family="Georgia"
+              font-size="80"
+              fill="#F6F1E9">
+            FT%
+        </text>
+
+        <text x="300" y="255"
+              text-anchor="middle"
+              font-family="monospace"
+              font-size="13"
+              letter-spacing="4"
+              fill="#F6F1E9">
+            SHOOTING ANALYTICS
+        </text>
+
+        <text x="35" y="40"
+              font-family="monospace"
+              font-size="13"
+              letter-spacing="3"
+              fill="#F6F1E9">
+            BASKETBALL / DATA
+        </text>
+    `;
+
+}
+
+// ==========================================
+// MANCHESTER UNITED VISUALIZATION
+// ==========================================
+
+else if (title.includes("manchester")) {
+
+    background = "#873F37";
+
+    const bars = [
+        110, 170, 140, 220, 180, 245, 200
+    ];
+
+    artwork = `
+        <text x="35" y="45"
+              font-family="monospace"
+              font-size="14"
+              letter-spacing="3"
+              fill="#F6F1E9">
+            MANCHESTER UNITED
+        </text>
+
+        ${bars.map((height, i) => `
+            <rect
+                x="${50 + i * 74}"
+                y="${340 - height}"
+                width="45"
+                height="${height}"
+                rx="2"
+                fill="${i % 2 === 0 ? "#E4A94F" : "#F6F1E9"}"
+                opacity="0.85"
+            />
+        `).join("")}
+
+        <line x1="35" y1="340"
+              x2="565" y2="340"
+              stroke="#F6F1E9"
+              opacity="0.5"/>
+
+        <text x="565" y="375"
+              text-anchor="end"
+              font-family="monospace"
+              font-size="12"
+              fill="#F6F1E9">
+            PLAYER CONTRIBUTIONS
+        </text>
+    `;
+
+}
+
+// ==========================================
+// BASKETBALL SHOT CHART GENERATOR
+// ==========================================
+
+else if (
+    title.includes("shot chart") ||
+    title.includes("shotchart")
+) {
+
+    background = "#1E313B";
+
+    const shots = [
+        [125, 160],
+        [180, 250],
+        [290, 110],
+        [350, 220],
+        [470, 160],
+        [240, 300],
+        [390, 280],
+        [150, 110],
+        [490, 90],
+        [300, 340],
+        [220, 100],
+        [400, 120]
+    ];
+
+    artwork = `
+        <g stroke="#F6F1E9"
+           stroke-width="2"
+           fill="none"
+           opacity="0.65">
+
+            <rect x="60" y="25"
+                  width="480" height="350"/>
+
+            <rect x="220" y="25"
+                  width="160" height="155"/>
+
+            <circle cx="300" cy="180" r="80"/>
+
+            <path d="M100 25 V85
+                     A200 200 0 0 0 500 85 V25"/>
+
+            <circle cx="300" cy="65" r="12"/>
+
+            <path d="M270 45 H330"/>
+
+        </g>
+
+        ${shots.map((shot, i) => `
+            <circle
+                cx="${shot[0]}"
+                cy="${shot[1]}"
+                r="8"
+                fill="${i % 3 === 0 ? "#D77A61" : "#E4A94F"}"
+            />
+        `).join("")}
+    `;
+
+}
+
+// ==========================================
+// DEFAULT ARTWORK FOR FUTURE PROJECTS
+// ==========================================
+
+else {
+
+    background = "#16232B";
+
+    artwork = `
+        <g stroke="#F6F1E9" opacity="0.1">
+            <path d="M50 100 H550"/>
+            <path d="M50 170 H550"/>
+            <path d="M50 240 H550"/>
+            <path d="M50 310 H550"/>
+        </g>
+
+        <path
+            d="M50 300 L120 260 L190 280 L260 150
+               L330 190 L400 90 L470 140 L550 60"
+            fill="none"
+            stroke="#E4A94F"
+            stroke-width="5"
+        />
+
+        <text x="35" y="40"
+              fill="#9FB0B6"
+              font-family="monospace"
+              font-size="14"
+              letter-spacing="3">
+            DATA / TECHNOLOGY
+        </text>
+    `;
+
+}
+
+return `
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 600 400"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
+    >
+
+        <rect width="600"
+              height="400"
+              fill="${background}"/>
+
+        ${artwork}
+
+    </svg>
+`;
+}
+
+
+/*
+* =====================================================
+* CREATE PROJECT CARDS
+* =====================================================
+*/
+
+const projectsContainer =
+document.getElementById("projects-container");
+
+projects.forEach((project, index) => {
+
+const card = document.createElement("button");
+
+card.type = "button";
+card.className = "project-card";
+
+card.setAttribute("data-aos", "fade-up");
+
+card.setAttribute(
+    "data-aos-delay",
+    `${(index % 2) * 100}`
+);
+
+const projectNumber =
+    String(index + 1).padStart(2, "0");
+
+card.innerHTML = `
+
+    <!-- Project Cover -->
+
+    <div class="project-cover">
+
+        ${
+            project.image
+                ? `<img
+                       src="${project.image}"
+                       alt="${project.title}"
+                       loading="lazy"
+                   >`
+                : getProjectArtwork(project)
+        }
+
+    </div>
+
+    <!-- Project Information -->
+
+    <div class="project-info">
+
+        <div class="project-meta">
+
+            <span>
+                ${projectNumber} / ${project.category}
+            </span>
+
+            <span>
+                ${project.year}
+            </span>
+
+        </div>
+
+        <div class="project-title-row">
+
+            <h3 class="project-title">
+                ${project.title}
+            </h3>
+
+            <div class="project-arrow">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M7 17L17 7"/>
+                    <path d="M7 7H17V17"/>
+                </svg>
 
             </div>
 
-            <p class="text-gray-600 text-base leading-relaxed mb-7">
-                ${project.description}
-            </p>
+        </div>
 
-            <div class="flex items-center justify-between">
+        <p class="project-description">
+            ${project.description}
+        </p>
 
-                <div class="flex flex-wrap gap-2">
+    </div>
 
-                    ${project.technologies
-                        .slice(0, 3)
-                        .map(tech => `
-                            <span
-                                class="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-md font-mono text-xs"
-                            >
-                                ${tech}
-                            </span>
-                        `)
-                        .join("")
-                    }
+`;
 
-                    ${
-                        project.technologies.length > 3
-                        ? `
-                            <span
-                                class="px-2.5 py-1 bg-gray-100 text-gray-500 rounded-md font-mono text-xs"
-                            >
-                                +${project.technologies.length - 3}
-                            </span>
-                        `
-                        : ""
-                    }
+// Open the existing project modal
 
-                </div>
+card.addEventListener("click", () => {
+    openProjectModal(project);
+});
 
-                <span class="font-mono text-sm text-gray-400 ml-4">
-                    ${project.year}
-                </span>
+projectsContainer.appendChild(card);
 
-            </div>
-        `;
-
-        card.addEventListener("click", () => {
-            openProjectModal(project);
-        });
-
-        projectsContainer.appendChild(card);
-
-    });
+});
 
 
     /*
@@ -1674,124 +2142,6 @@
     }
 </script>
 
-<!-- =========================
-     EXPERIENCE DATA
-========================= -->
-<script>
-    const experiences = [
-
-        {
-            company: "Capital One",
-            companyMark: "C1",
-            role: "Data Science Analyst",
-            team: "Payment Pricing & Portfolio Analytics",
-            date: "Sep 2025 — Jun 2026",
-            bullets: [
-                "Built a full-stack dynamic pricing simulation platform using Streamlit and Snowflake to model how pricing changes impact payment network revenue.",
-                "Added industry-category attributes and merchant profiling to support higher-level simulations across merchant segments and MCCs."
-            ]
-        },
-
-        {
-            company: "Discover",
-            companyMark: "D",
-            role: "AARC Data Science Analyst",
-            team: "Finance Python Automation",
-            date: "Aug 2024 — Sep 2025",
-            bullets: [
-                "Executed CECL forecasting models across Discover business units, improving forecast accuracy by 23%.",
-                "Built a Streamlit application to validate 1M+ monthly records and identify anomalies 30% faster using time-series and historical benchmark analysis."
-            ]
-        },
-
-        {
-            company: "Discover Financial Services",
-            companyMark: "D",
-            role: "Data & Analytics Intern",
-            team: "Credit BI",
-            date: "Jun 2023 — Aug 2023",
-            bullets: [
-                "Designed and developed interactive dashboards using Figma and Tableau, contributing to a 40% increase in user engagement.",
-                "Worked with cross-functional stakeholders to gather requirements and build dashboards aligned with business needs."
-            ]
-        },
-
-        {
-            company: "Sentry",
-            companyMark: "S",
-            role: "Associate Software Developer",
-            team: "Software Engineering",
-            date: "May 2022 — May 2023",
-            bullets: [
-                "Built an ASP.NET Core MVC link farm feature allowing users to dynamically manage 25+ data resource links, reducing support requests by 30%.",
-                "Built an API endpoint to reprocess failed file ingestions, recovering 1,000+ files and reducing manual intervention by 75%."
-            ]
-        }
-
-    ];
-
-    const experienceContainer =
-        document.getElementById("experience-container");
-
-    experiences.forEach((exp, index) => {
-
-        const card = document.createElement("div");
-
-        card.className =
-            "experience-card bg-panel rounded-xl shadow-lg p-6 h-full flex flex-col";
-
-        card.setAttribute("data-aos", "fade-up");
-        card.setAttribute("data-aos-delay", `${index * 100}`);
-        card.setAttribute("data-aos-duration", "800");
-
-        card.innerHTML = `
-            <div class="flex items-center gap-4 mb-5">
-
-                <div class="company-mark">
-                    ${exp.companyMark}
-                </div>
-
-                <div>
-                    <p class="text-muted text-xs font-mono uppercase tracking-wide">
-                        ${exp.company}
-                    </p>
-
-                    <p class="text-gold text-xs mt-1">
-                        ${exp.team}
-                    </p>
-                </div>
-
-            </div>
-
-            <h3 class="text-light text-xl font-semibold mb-2 font-display">
-                ${exp.role}
-            </h3>
-
-            <p class="text-muted text-sm font-mono mb-5">
-                ${exp.date}
-            </p>
-
-            <div class="space-y-4">
-
-                ${exp.bullets.map(bullet => `
-                    <p class="experience-bullet text-gray-300 text-sm leading-relaxed">
-                        ${bullet}
-                    </p>
-                `).join("")}
-
-            </div>
-        `;
-
-        experienceContainer.appendChild(card);
-
-    });
-
-    setTimeout(() => {
-        if (window.AOS) {
-            AOS.refresh();
-        }
-    }, 100);
-</script>
 
 <!-- =========================
      ABOUT PHOTO SLIDER
@@ -1799,6 +2149,11 @@
 <script>
 
     const aboutPhotos = [
+        {
+            src: "./images/arnie.JPG",
+            title: "Headshot",
+            caption: "This is me!"
+        },
 
         {
             src: "./images/parisHoops.jpg",
@@ -1927,40 +2282,13 @@
             caption: "Hooping in Paris",
         },
 
-        {
-            src: "./images/munnarTeaPickers.jpg",
-            caption: "Tea Pickers in Munnar, India",
-        },
-        
-        {
-            src: "./images/elephant.jpg",
-            caption: "Elephants in Yala National Park, Sri Lanka",
-        },
+
 
         {
-            src: "./images/keitlin.jpg",
-            caption: "Keitlin with her foster puppy",
-        },
-        
-        {
-            src: "./images/lucasJac.jpg",
-            caption: "Dinner with Jac & Lucas",
-        },
-
-        {
-            src: "./images/munnarHike3.jpg",
-            caption: "Munnar, India",
-        },
-
-        {
-            src: "./images/popoccatepetl.jpg",
+            src: "./images/popocatepetl.jpg",
             caption: "Popocatepetl Volcano, Mexico",
         },
 
-        {
-            src: "./images/pr1Hike1.jpg",
-            caption: "PR1 Madeira, Portugal",
-        },
         
         {
             src: "./images/raigad.jpg",
