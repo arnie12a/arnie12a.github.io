@@ -521,6 +521,36 @@
             outline-offset: 8px;
         }
 
+        .project-group-title {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding-bottom: 0.75rem;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(22, 35, 43, 0.2);
+        }
+
+        .project-group + .project-group {
+            margin-top: 5rem;
+        }
+
+        .project-github {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .project-github:hover {
+            color: #A64D36;
+        }
+
         /* Project modal */
         #project-modal {
             position: fixed;
@@ -651,7 +681,7 @@
                 </a>
 
                 <a
-                    href="https://github.com/arnie12a/Projects"
+                    href="https://github.com/arnie12a"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="icon-link"
@@ -791,14 +821,7 @@
                 Pursuing Sports Tech and Photography.
             </h3>
 
-            <a
-                href="https://www.linkedin.com/in/arnavkarnik/"
-                class="mt-8 inline-block bg-gold text-primary font-mono text-sm md:text-base tracking-wide uppercase py-3 px-6 rounded-lg shadow-lg hover:bg-terracotta transition"
-                data-aos="fade-up"
-                data-aos-delay="300"
-            >
-                Check out my LinkedIn
-            </a>
+           
         </div>
     </div>
 
@@ -849,6 +872,8 @@
 
                 <p class="text-lg text-gray-700 mb-5 leading-relaxed">
                     I am particularly interested in using data and software to build analytical workflows in sports. 
+                </p>
+                <p class="text-lg text-gray-700 mb-5 leading-relaxed">
                     Outside of coding, you will find me playing soccer or basketball, hiking and taking photos with my camera, crocheting something, learning Spanish, or solving rubiks cubes.
                 </p>
 
@@ -933,7 +958,6 @@
             </div>
 
         </div>
-        </div>
 
     </div>
 </section>
@@ -960,11 +984,17 @@
 
         </div>
 
-        <!-- Project Gallery -->
-        <div
-            id="projects-container"
-            class="project-gallery"
-        ></div>
+        <!-- Software Projects -->
+        <div class="project-group">
+            <h3 class="project-group-title">Software</h3>
+            <div id="software-projects" class="project-gallery"></div>
+        </div>
+
+        <!-- Hardware Projects -->
+        <div class="project-group">
+            <h3 class="project-group-title">Hardware</h3>
+            <div id="hardware-projects" class="project-gallery"></div>
+        </div>
 
     </div>
 
@@ -1093,13 +1123,16 @@
      *
      * 1. Copy one of these objects.
      * 2. Change the information.
-     * 3. Add it to this array.
+     * 3. Add it to softwareProjects or hardwareProjects.
+     *
+     * "github" is the repository link.
+     * "link" is an optional live app or demo.
      *
      * The website will automatically create the card
      * and modal for the new project.
      */
 
-    const projects = [
+    const softwareProjects = [
         {
         title: "Athletic Workload Service",
         year: "2026",
@@ -1141,9 +1174,34 @@
             "Docker"
         ],
 
+        github: "https://github.com/arnie12a/AthleticWorkloadInjuryPreventioService",
         link: "",
-        linkText: "View GitHub Repository"
+        linkText: ""
     },
+
+        {
+            title: "Natural Disasters & the U.S. Stock Market",
+            year: "2026",
+            category: "Data Science",
+            description:
+                "A team study testing whether hurricanes, tornadoes, wildfires and floods move U.S. sector stocks.",
+            details: [
+                "Built with a team of four, linking disaster records to daily prices for Energy, Utilities, Financials and Industrials ETFs against the S&P 500.",
+                "Tested for abnormal returns using event studies, classification, regression and association rule mining.",
+                "The event studies found no statistically significant sector reaction, and the classifiers and regression models did not show a consistent effect either."
+            ],
+            technologies: [
+                "Python",
+                "Pandas",
+                "scikit-learn",
+                "statsmodels",
+                "PyTorch",
+                "Jupyter"
+            ],
+            github: "https://github.com/JoeNeglia/Natural_Disaster_Stock_Market",
+            link: "",
+            linkText: ""
+        },
 
 
         {
@@ -1163,13 +1221,14 @@
                 "TypeScript",
                 "Data Visualization"
             ],
+            github: "", // TODO: add repository link
             link: "https://running-training-app.vercel.app",
             linkText: "View Running Tracker"
         },
 
         {
             title: "Free Throw Performance Analytics",
-            year: "2024 – Present",
+            year: "2026",
             category: "Sports Tech",
             description:
                 "Developed an interactive basketball analytics dashboard to analyze my personal free throw shooting performance, consistency, and long-term improvement using historical shooting data.",
@@ -1192,6 +1251,7 @@
                 "Firebase",
                 "JSON"
             ],
+            github: "", // TODO: add repository link
             link: "https://arnavfreethrowanalysis.streamlit.app",
             linkText: "Explore Shooting Dashboard"
         },
@@ -1213,8 +1273,38 @@
                 "CSS",
                 "JavaScript"
             ],
+            github: "https://github.com/arnie12a/BasketballShotchart",
             link: "https://arnie12a.github.io/BasketballShotchart/",
             linkText: "Open Shot Chart"
+        }
+
+    ];
+
+    const hardwareProjects = [
+
+        {
+            title: "Hydro Homie",
+            year: "",
+            category: "Hardware & Embedded Systems",
+            description:
+                "A water bottle accessory that tracks how much you drink and shows your progress toward a daily goal.",
+            details: [
+                "Built with a team of three. My work focused on the software and on testing the sensors and display.",
+                "A load cell measures the water in the bottle, while an accelerometer and gyroscope detect when you pick it up to drink.",
+                "An LCD shows an animated character, progress toward your goal and a weekly bar graph.",
+                "The prototype exposed challenges with load cell calibration and battery power, which are areas to improve next."
+            ],
+            technologies: [
+                "Arduino Nano ESP32",
+                "C++",
+                "HX711 Load Cell",
+                "GY-6500 IMU",
+                "LCD Display",
+                "3D Printing"
+            ],
+            github: "https://github.com/arnie12a/Hydro-Homie",
+            link: "https://youtu.be/S8MhyXGbO-g",
+            linkText: "Watch Demo Video"
         }
 
     ];
@@ -1583,6 +1673,77 @@ else if (
 }
 
 // ==========================================
+// NATURAL DISASTERS & STOCK MARKET
+// ==========================================
+
+else if (title.includes("natural disaster")) {
+
+    background = "#52634F";
+
+    artwork = `
+        <text x="35" y="45" fill="#F6F1E9" font-family="monospace"
+              font-size="13" letter-spacing="3">
+            STORMS / MARKETS
+        </text>
+
+        <g fill="none" stroke="#F6F1E9" stroke-width="5"
+           stroke-linecap="round" opacity="0.8">
+            <circle cx="170" cy="200" r="22"/>
+            <path d="M170 178 C170 120 230 100 275 125"/>
+            <path d="M170 222 C170 280 110 300 65 275"/>
+            <path d="M148 200 C100 200 85 150 105 110"/>
+            <path d="M192 200 C240 200 255 250 235 290"/>
+        </g>
+
+        <path d="M300 260 L335 230 L365 250 L400 180
+                 L430 300 L465 220 L500 235 L560 150"
+              fill="none" stroke="#E4A94F" stroke-width="5"
+              stroke-linejoin="round"/>
+
+        <text x="565" y="375" text-anchor="end" fill="#E4A94F"
+              font-family="monospace" font-size="12">
+            EVENT STUDY
+        </text>
+    `;
+
+}
+
+// ==========================================
+// HYDRO HOMIE
+// ==========================================
+
+else if (title.includes("hydro")) {
+
+    background = "#2F5D73";
+
+    artwork = `
+        <text x="35" y="45" fill="#F6F1E9" font-family="monospace"
+              font-size="13" letter-spacing="3">
+            SENSORS / HYDRATION
+        </text>
+
+        <g fill="none" stroke="#F6F1E9" stroke-width="4">
+            <rect x="262" y="75" width="76" height="30" rx="6"/>
+            <rect x="230" y="105" width="140" height="240" rx="28"/>
+        </g>
+
+        <path d="M234 220 Q265 200 300 220 T366 220 V320
+                 Q366 341 344 341 H256 Q234 341 234 320 Z"
+              fill="#E4A94F" opacity="0.85"/>
+
+        <g stroke="#F6F1E9" stroke-width="3" opacity="0.6">
+            <path d="M385 140 H410 M385 190 H400 M385 240 H410 M385 290 H400"/>
+        </g>
+
+        <text x="565" y="375" text-anchor="end" fill="#E4A94F"
+              font-family="monospace" font-size="12">
+            ARDUINO ESP32
+        </text>
+    `;
+
+}
+
+// ==========================================
 // DEFAULT ARTWORK FOR FUTURE PROJECTS
 // ==========================================
 
@@ -1642,8 +1803,10 @@ return `
 * =====================================================
 */
 
+function renderProjects(projects, containerId) {
+
 const projectsContainer =
-document.getElementById("projects-container");
+document.getElementById(containerId);
 
 projects.forEach((project, index) => {
 
@@ -1652,9 +1815,11 @@ const card = document.createElement("button");
 card.type = "button";
 card.className = "project-card";
 
-card.setAttribute("data-aos", "fade-up");
+const item = document.createElement("div");
 
-card.setAttribute(
+item.setAttribute("data-aos", "fade-up");
+
+item.setAttribute(
     "data-aos-delay",
     `${(index % 2) * 100}`
 );
@@ -1737,9 +1902,27 @@ card.addEventListener("click", () => {
     openProjectModal(project);
 });
 
-projectsContainer.appendChild(card);
+item.appendChild(card);
+
+// Repository link (outside the button so it can be clicked on its own)
+if (project.github) {
+    const repo = document.createElement("a");
+    repo.className = "project-github";
+    repo.href = project.github;
+    repo.target = "_blank";
+    repo.rel = "noopener noreferrer";
+    repo.textContent = "View on GitHub ↗";
+    item.appendChild(repo);
+}
+
+projectsContainer.appendChild(item);
 
 });
+
+}
+
+renderProjects(softwareProjects, "software-projects");
+renderProjects(hardwareProjects, "hardware-projects");
 
 
     /*
@@ -1785,7 +1968,7 @@ projectsContainer.appendChild(card);
     function openProjectModal(project) {
 
         modalYear.textContent =
-            `${project.category} · ${project.year}`;
+            [project.category, project.year].filter(Boolean).join(" · ");
 
         modalTitle.textContent =
             project.title;
@@ -1815,9 +1998,24 @@ projectsContainer.appendChild(card);
 
         modalLinkContainer.innerHTML = "";
 
-        if (project.link) {
+        if (project.github) {
 
             modalLinkContainer.innerHTML = `
+                <a
+                    href="${project.github}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center border border-gray-400 text-gray-800 font-medium px-6 py-3 rounded-md mr-3 mb-3 hover:bg-white transition"
+                >
+                    View on GitHub
+                </a>
+            `;
+
+        }
+
+        if (project.link) {
+
+            modalLinkContainer.innerHTML += `
                 <a
                     href="${project.link}"
                     target="_blank"
@@ -2169,7 +2367,7 @@ projectsContainer.appendChild(card);
 
         {
             src: "./images/oldTrafford1.jpg",
-            title: "Manchester Unietd",
+            title: "Manchester United",
             caption: "I have been a United fan since I was very little. So visiting Old Trafford was a dream come true."
         },
 
